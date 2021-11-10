@@ -50,9 +50,9 @@ The needed input are in a requestor-pays Amazon Web Service s3 bucket.  AWS CLI 
 * `nwm_wbd_lookup.nc`: NetCDF file that contains a lookup between the Watershed Boundary Dataset and National Water Model flowlines.
 
 ### Terrain
-If the user does not specify an input terrain, then bare-earth digital elevation model (DEM) will be acquired via a request to the United States Geological Survey (USGS) 3DEP Web coverage service.
+If the user does not specify an input terrain, then bare-earth digital elevation models (DEMs) will be acquired via a request to the United States Geological Survey (USGS) 3DEP Web coverage service for the relevant HUC-12 watersheds within the desired HUC-8 watershed.
 
-The user can optionally, supply a path to 
+The user can optionally supply a path to another terrain surface which will be used for the creation of the flood depth grids.  Note that this surface is not used to alter or modify the supplied HEC-RAS models.  It is only used for flood depth delineation. These surface data need to be in the same coordinate reference system (CRS) as the provided HEC-RAS models.  The user supplied terrain can be either a GeoTIFF or Virtual Raster (VRT).
 ***
 ## Development History
 Development initially started in 2019 with the [Center for Water and the Environment of the University of Texas](https://cwe.engr.utexas.edu/) by [Andy Carter](https://www.linkedin.com/in/andycarterpe/) under the guidance of [Dr. David Maidment](https://www.caee.utexas.edu/prof/maidment/CAEE/maidment.htm).  In 2021, the code base was refined through the [NOAA National Water Center](https://water.noaa.gov/about/nwc) by the Flood Inundation Mapping team.  The first public release was 7 Nov 2021.
