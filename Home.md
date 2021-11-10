@@ -10,11 +10,13 @@ The repository is currently undergoing a significant documentation phase. Please
 
 ### Quick Overview
 
-For RAS2FIM, a user will need to supply geospatial one-dimensional HEC-RAS models for rivers.  This can be a single river or several models similar to those published as [Base Level Engineering](https://webapps.usgs.gov/infrm/estbfe/).  All models must be:
+For RAS2FIM, a user will need to supply geospatial one-dimensional HEC-RAS models for rivers.  This can be a single river or several models similar to those published as [Base Level Engineering](https://webapps.usgs.gov/infrm/estbfe/).  
+
+All models must be:
 * On the same geographic projection (example: EPSG:2277)
 * Be contained within the same HUC-8 watershed (example: 12090301)
 <br><br>
-<img src="https://github.com/NOAA-OWP/ras2fim/blob/main/doc/ras2fim_overview.png" alt="ras2fim workflow" width="50%" height="50%">
+<img src="https://github.com/NOAA-OWP/ras2fim/blob/main/doc/ras2fim_overview.png" alt="ras2fim workflow" width="884" height="481">
 <br>
 
 
