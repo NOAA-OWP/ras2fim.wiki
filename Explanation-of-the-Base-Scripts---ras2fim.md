@@ -68,3 +68,9 @@ Note: **Considerations** `get_usgs_dem_from_shape` :
 **Script name:** `clip_dem_from_shape`
 
 The user can optionally supply a path to another terrain surface which will be used for the creation of the flood depth grids. Note that this surface is not used to alter or modify the supplied HEC-RAS models. It is only used for flood depth delineation. These surface data need to be in the same coordinate reference system (CRS) as the provided HEC-RAS models. The user supplied terrain can be either a GeoTIFF or Virtual Raster (VRT).
+
+***
+## #4 - Convert Terrain GeoTIFF to HEC-RAS Terrains (HDF5)
+**Script name:** `convert_tif_to_ras_hdf5`
+
+For the terrain to be used automatically with HEC-RAS, each HUC-12 GeoTIFF will need to be converted to a HEC-RAS compliant HDF5 file.  This script creates the files using a command line interface with the `RasProcess.exe` that is packaged and installed with HEC-RAS.
