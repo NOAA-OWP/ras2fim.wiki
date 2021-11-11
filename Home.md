@@ -14,7 +14,7 @@ From the user supplied HEC-RAS models, RAS2FIM utilizes HEC-RAS in a one-dimensi
 
 At even average depth intervals, flood inundation depth grids are computed against either (1) user supplied terrain data or (2) terrain served by the [USGS 3DEP service](https://www.usgs.gov/core-science-systems/ngp/3dep/about-3dep-products-services?qt-science_support_page_related_con=0#qt-science_support_page_related_con).
 
-Using HEC-RAS Mapper in an automated fashion, multiple flood depth grids are stored at even 'reach averaged depths' for a subject National Water Model reach (`feature-id`).  These grids are converted to an [Interagency Flood Risk Management (InFRM)](https://webapps.usgs.gov/infrm/) compliant structure.
+Using HEC-RAS Mapper in an automated fashion, multiple flood depth grids for a subject National Water Model reach (`feature-id`).  These grids are converted to an [Interagency Flood Risk Management (InFRM)](https://webapps.usgs.gov/infrm/) compliant structure.
 
 <p align="center">
 <img src="https://github.com/NOAA-OWP/ras2fim/blob/main/doc/ras2fim_sample_output.png" alt="ras2fim sample" width="850">
