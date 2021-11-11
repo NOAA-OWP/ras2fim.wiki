@@ -47,10 +47,21 @@ Note: **Considerations** `conflate_hecras_to_nwm.py` :
 * Two HEC-RAS models may 'split' a feature-id.  The most popular wins, however a portion of each HEC-RAS model maybe more correct.  RAS2FIM simply picks the most popular and ignores the other.
 * Confluences are the most likely area for a false snap.
 ***
-## #3 - Get Terrain Data for HUC_12
+## #3 - Get Terrain Data for HUC-12 watersheds
+
+For flood inundation mapping, a raster digital elevation model (DEM) is required for the floodplain.  For RAS2FIM, terrain is compiled on a HUC-12 watershed basis.  There are two options.  For each a GeoTIFF named with the HUC-12 number as the file name is created.
 
 ### #3a - Web Scrape Terrain Data (USGS 3DEP)
 **Script name:** `get_usgs_dem_from_shape`
 
+First, if the user does not specify an input terrain, then bare-earth digital elevation models (DEMs) will be acquired via a request to the [United States Geological Survey (USGS) 3DEP Web coverage service](https://elevation.nationalmap.gov/arcgis/services/3DEPElevation/ImageServer/WCSServer?request=GetCapabilities&service=WCS) for the relevant HUC-12 watersheds within the desired HUC-8 watershed.  The DEMs are returned in the HEC-RAS models' coordinate reference system (CRS).  Vertical data is converted to feet if the user specifies that HEC-RAS models are in English (SI) units.
+
+Note: **Considerations** `get_usgs_dem_from_shape` :
+* Terrain is requested at a 3m resolution in a Web Mercator (EPSG:3857).  Each HUC-12 is converted back the user requested coordinate reference system (CRS).  This conversion will likely generate a different grid resolution for each returned DEM due to the reprojection.
+* In some places the USGS Terrain is great and in other areas it isn't.  Check the metadata of the USGS for information regarding the source of the data in the requested area.
+* It is possible/likely that the USGS 3DEP terrain was not used to create the HEC-RAS models.  Please consider this when assessing the viability of mapping HEC-RAS models on this terrain.
+
 ### #3b - HUC-12 terrains from user supplied terrain
 **Script name:** `clip_dem_from_shape`
+
+The user can optionally supply a path to another terrain surface which will be used for the creation of the flood depth grids. Note that this surface is not used to alter or modify the supplied HEC-RAS models. It is only used for flood depth delineation. These surface data need to be in the same coordinate reference system (CRS) as the provided HEC-RAS models. The user supplied terrain can be either a GeoTIFF or Virtual Raster (VRT).
