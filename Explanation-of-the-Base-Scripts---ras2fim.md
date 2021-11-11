@@ -2,4 +2,11 @@
 
 <img src="https://github.com/NOAA-OWP/ras2fim/blob/main/doc/ras2fim_logo_20211018.png" align="right"
      alt="ras2fim logo" width="160" height="160">
-RAS2FIM is computed from a base orchestration python script named `ras2fim.py`.  This script kicks off seven (7) steps in a serial process to create the desired RAS2FIM depth grids and rating curves.  As explanation of the logic of theses scripts is detailed below.  Please note that each of these scripts was written such that it could run in a stand-alone mode.  
+RAS2FIM is computed from a base orchestration python script named `ras2fim.py`.  This script kicks off seven (7) steps in a serial process to create the desired RAS2FIM depth grids and rating curves.  As explanation of the logic of theses scripts is detailed below.  Please note that each of these scripts was written such that it could run in a stand-alone mode.  An overview of the use of each script is provided below.
+***
+**PUT IMAGE OF WORKFLOW HERE**
+***
+## Create Shapes From HEC-RAS 
+**Script name:** `create_shapes_from_hecras.py`
+
+The user provides a path to a directory containing HEC-RAS files.  This routine walks the directory and finds all the HEC-RAS projects (prj).  It determines the geometry that is set in the active HEC-RAS plan of each project.  If a corresponding HEC-RAS Hierarchical Data Format (g01.hdf) of the geometry does not exist, the script will compute the active HEC-RAS plan so that ones is generated.  After running the models, stream centerline and cross section vector geometry and attribute data is read from the HDF files.  These data are merged into two shapefiles.
