@@ -55,6 +55,9 @@ For flood inundation mapping, a raster digital elevation model (DEM) is required
 **Script name:** `get_usgs_dem_from_shape`
 
 First, if the user does not specify an input terrain, then bare-earth digital elevation models (DEMs) will be acquired via a request to the [United States Geological Survey (USGS) 3DEP Web coverage service](https://elevation.nationalmap.gov/arcgis/services/3DEPElevation/ImageServer/WCSServer?request=GetCapabilities&service=WCS) for the relevant HUC-12 watersheds within the desired HUC-8 watershed.  The DEMs are returned in the HEC-RAS models' coordinate reference system (CRS).  Vertical data is converted to feet if the user specifies that HEC-RAS models are in English (SI) units.
+<p align="center">
+<img src="https://user-images.githubusercontent.com/79324516/141381466-1c4b4895-94ee-4fae-9fbe-a81f0ed2493b.png" alt="Step3" width="600">
+</p>
 
 Note: **Considerations** `get_usgs_dem_from_shape` :
 * Terrain is requested at a 3m resolution in a Web Mercator (EPSG:3857).  Each HUC-12 is converted back the user requested coordinate reference system (CRS).  This conversion will likely generate a different grid resolution for each returned DEM due to the reprojection.
