@@ -47,3 +47,10 @@ Note: **Considerations** `conflate_hecras_to_nwm.py` :
 * Two HEC-RAS models may 'split' a feature-id.  The most popular wins, however a portion of each HEC-RAS model maybe more correct.  RAS2FIM simply picks the most popular and ignores the other.
 * Confluences are the most likely area for a false snap.
 ***
+## #3 - Get Terrain Data for HUC_12
+
+### #3a - Web Scrape Terrain Data (USGS 3DEP)
+**Script name:** `get_usgs_dem_from_shape`
+
+### #3b - HUC-12 terrains from user supplied terrain
+**Script name:** `clip_dem_from_shape`
