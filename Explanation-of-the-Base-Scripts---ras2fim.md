@@ -2,7 +2,9 @@
 
 <img src="https://github.com/NOAA-OWP/ras2fim/blob/main/doc/ras2fim_logo_20211018.png" align="right"
      alt="ras2fim logo" width="160" height="160">
-RAS2FIM is computed from a base orchestration python script named `ras2fim.py`.  This script kicks off seven (7) steps in a serial process to create the desired RAS2FIM depth grids and rating curves.  As explanation of theses scripts is detailed below.  Please note that each of these scripts was written such that it could run in a stand-alone mode.  An overview of the use of each script is provided below.
+**Script name:** `ras2fim.py`
+
+RAS2FIM is computed from a base orchestration python script named `ras2fim.py`.  This script kicks off seven (7) steps in a serial process to create the desired RAS2FIM depth grids and rating curves.  An explanation of theses scripts is detailed below.  Please note that each of these scripts was written such that it could run in a stand-alone mode.  An overview of the use of each script is provided below.
 ***
 **PUT IMAGE OF WORKFLOW HERE**
 ***
