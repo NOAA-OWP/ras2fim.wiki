@@ -42,7 +42,7 @@ In addition to the HEC-RAS models, there are a few additional Input Data sets.  
 **Location:**
 `s3://noaa-nws-owp-fim/ras2fim/national-datasets`
 
-The needed input are in a requestor-pays Amazon Web Service s3 bucket.  AWS CLI tools will be necessary to obtain.
+The needed input are in a requestor-pays Amazon Web Service s3 bucket.  [AWS CLI tools](https://aws.amazon.com/cli/) will be necessary to obtain.
 
 **Files:**
 * `nwm_flows.gpkg`: NWM v2.1 flowlines, converted to geopackage.
