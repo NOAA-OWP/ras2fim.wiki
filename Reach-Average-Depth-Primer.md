@@ -1,0 +1,19 @@
+# Reach Average Depth Primer <img src="https://github.com/NOAA-OWP/ras2fim/blob/main/doc/ras2fim_agency_20211018.png" align="right" alt="ras2fim agency" height="80"><br><br>
+
+<img src="https://github.com/NOAA-OWP/ras2fim/blob/main/doc/ras2fim_logo_20211018.png" align="right"
+     alt="ras2fim logo" width="160" height="160">
+
+RAS2FIM is based on determining a **'reach averaged'** flooded depth along a one-dimensional river for a constant steady state flow rate.  One dimensional hydraulic models are composed of a minimum of two cross sections where the distance between cross sections (reach lengths) are specified.  RAS2FIM utilizes the computational engine in the [HEC-RAS software](https://www.hec.usace.army.mil/software/hec-ras/) developed by the U.S. Army Corp of Engineers.  The HEC-RAS engine calculates water surface elevations for 1-D models from one cross section to the next by solving the energy balance equation with an iterative procedure called the [standard step method](https://en.wikipedia.org/wiki/Standard_step_method).
+
+For RAS2FIM a few considerations are made:
+1. **All flow is considered to be sub-critical.**  No super-critical flow is considered.
+2. Reach boundary conditions are set at the downstream most cross section by **assuming a normal depth with an energy slope of 0.5%.**
+3. Flow is constant down the reach being analyzed. 
+
+***
+## #1 - Create Shapes From HEC-RAS 
+**Script name:** `create_shapes_from_hecras.py`
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/79324516/141382106-c9ff42fb-6ce1-4ea5-8caa-809e73d5af42.png" alt="workflow" width="600">
+</p>
