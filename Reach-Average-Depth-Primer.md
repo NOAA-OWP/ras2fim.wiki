@@ -5,8 +5,8 @@
 
 RAS2FIM is based on determining a **'reach averaged'** flooded depth along a one-dimensional river for a constant steady state flow rate.  One dimensional hydraulic models are composed of a minimum of two cross sections where the distance between cross sections (reach lengths) are specified.  RAS2FIM utilizes the computational engine in the [HEC-RAS software](https://www.hec.usace.army.mil/software/hec-ras/) developed by the U.S. Army Corp of Engineers.  The HEC-RAS engine calculates water surface elevations for 1-D models from one cross section to the next by solving the energy balance equation with an iterative procedure called the [standard step method](https://en.wikipedia.org/wiki/Standard_step_method).
 
-For RAS2FIM a few considerations are made:
-1. **All flow is considered to be sub-critical.**  No super-critical flow is considered.
+For RAS2FIM a few considerations are made when computing water surface profiles in HEC-RAS:
+1. **All flow is considered to be [sub-critical](https://www.civilengineeringterms.com/hydraulic-engineering/critical-sub-critical-supercritical-flow/).** 
 2. Reach boundary conditions are set at the downstream most cross section by **assuming a normal depth with an energy slope of 0.5%.**
 3. Flow is constant down the reach being analyzed. 
 
