@@ -10,7 +10,7 @@ The repository is currently undergoing a significant documentation phase. Please
 ***
 ## Quick Overview
 
-From the user supplied HEC-RAS models, RAS2FIM utilizes HEC-RAS in a one-dimensional steady-state hydraulic analysis to determine a 'reach averaged' depth.  A reach averaged depth is determined for multiple flow rates which are used to create a 'synthetic rating curve'.  For each reach in the National Water Model where a provided HEC-RAS model conflates, a synthetic rating curve is stored to determine what flood map should be used at a given flow rate.
+From the user supplied HEC-RAS models, RAS2FIM utilizes HEC-RAS in a one-dimensional steady-state hydraulic analysis to determine a ['reach averaged' depth](https://github.com/NOAA-OWP/ras2fim/wiki/Reach-Average-Depth-Primer).  A reach averaged depth is determined for multiple flow rates which are used to create a 'synthetic rating curve'.  For each reach in the National Water Model where a provided HEC-RAS model conflates, a synthetic rating curve is stored to determine what flood map should be used at a given flow rate.
 
 At even average depth intervals, flood inundation depth grids are computed against either (1) user supplied terrain data or (2) terrain served by the [USGS 3DEP service](https://www.usgs.gov/core-science-systems/ngp/3dep/about-3dep-products-services?qt-science_support_page_related_con=0#qt-science_support_page_related_con).
 
