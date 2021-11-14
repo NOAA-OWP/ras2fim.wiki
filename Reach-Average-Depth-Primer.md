@@ -16,9 +16,10 @@ For RAS2FIM a few considerations are made when computing water surface profiles 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/79324516/141702360-ad99835a-d007-4829-a95d-3552d4cf3de6.png" alt="reach-avg-depth-eqn" width="400">
 </p>
+
 ***
 ## Sample Average Depth Calculation
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/79324516/141702364-64cfaccb-8d55-4368-a3a8-1e40f1ef221b.png" alt="workflow" width="800">
+<img src="https://user-images.githubusercontent.com/79324516/141702364-64cfaccb-8d55-4368-a3a8-1e40f1ef221b.png" alt="workflow" width="1000">
 </p>
