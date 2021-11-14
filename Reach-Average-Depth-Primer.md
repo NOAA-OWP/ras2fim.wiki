@@ -15,5 +15,5 @@ For RAS2FIM a few considerations are made when computing water surface profiles 
 **Script name:** `create_shapes_from_hecras.py`
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/79324516/141382106-c9ff42fb-6ce1-4ea5-8caa-809e73d5af42.png" alt="workflow" width="600">
+<img src="https://user-images.githubusercontent.com/79324516/141702360-ad99835a-d007-4829-a95d-3552d4cf3de6.png" alt="workflow" width="600">
 </p>
