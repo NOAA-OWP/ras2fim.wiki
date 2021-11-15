@@ -128,3 +128,9 @@ Per InFRM guidance converted grids:
 To convert to 16 bit unsigned integers, **all final grids report either decimeters of depth (metric) or 1/10th of foot (SI)**.  For example, a value of 52 in the converted grid would translate to 5.2 meters (metric) or 5.2 feet (SI) of flooded depth.
 
 The InFRM naming scheme is XXXXXXXX_YYY.tif where the XXXXXXXXX = feature-id and YYY = reach average depth.  **6947668-22.tif** is on feature-id 6947668 with a reach average depth of 2.2 meters.
+
+***
+## #7 - Calculate Terrain Statistics
+**Script names:** `calculate_all_terrain_stats`
+
+RAS Mapper will delineate on any terrain that is provided.  It makes no determination that the terrain of which the delineation is performed matches the cross section vertical point data.  It is possible (an likely) that the terrain that is harvested in step #3 from the USGS 3DEP data does not match or have the same accuracy as the terrain used to create the provided HEC-RAS models. 
