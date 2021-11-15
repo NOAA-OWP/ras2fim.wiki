@@ -106,5 +106,5 @@ For each of these flow values, a reach average depth is calculated and a 'first-
 From these interpolated values, a revised flow file is created and HEC-RAS is recomputed.  For this second pass, a RAS Mapper files is written that requests that a flood inundation grid be generated for each depth interval.  Note that for all HEC-RAS simulations, flow rates are constant down the reach.  All flow is assumed to be sub-critical and downstream energy is set at 'normal depth' with a slope of 0.5%.
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/79324516/141856762-022669e4-9577-4349-8fef-630a2fc0c942.png" alt="Step5_Flows" width="1200">
+<img src="https://user-images.githubusercontent.com/79324516/141857158-48a0d9c4-9333-4365-be64-0170bcedeeca.png" alt="Step5_DepthGrids" width="1200">
 </p>
