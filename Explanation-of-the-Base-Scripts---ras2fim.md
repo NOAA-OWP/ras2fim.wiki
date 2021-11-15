@@ -76,7 +76,7 @@ The user can optionally supply a path to another terrain surface which will be u
 For the terrain to be used automatically with HEC-RAS, each HUC-12 GeoTIFF will need to be converted to a HEC-RAS compliant HDF5 file.  This script creates the files using a command line interface with the `RasProcess.exe` that is packaged and installed with HEC-RAS.
 
 ***
-## #5 - Create Depth Grids and Synthetic Rating Curves (HDF5)
+## #5 - Create Depth Grids and Synthetic Rating Curves
 **Script names:** `create_fim_rasters` and `worker_fim_rasters`
 
 This is where the bulk of the RAS2FIM workflow is performed.  The provided HEC-RAS models are 'cut' to a spatial limits between cross sections that approximate the conflated limits of the National Water Model reach.  From these cut models, a synthetic rating curve is computed by running multiple flow rates down the river and computing a [reach averaged depth](https://github.com/NOAA-OWP/ras2fim/wiki/Reach-Average-Depth-Primer) for each discharge.  The provided terrain is used in conjunction with RAS Mapper to simulate the model and generate flood depth grids at the prescribed even reach averaged depth increments.
@@ -107,4 +107,8 @@ From these interpolated values, a revised flow file is created and HEC-RAS is re
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/79324516/141857158-48a0d9c4-9333-4365-be64-0170bcedeeca.png" alt="Step5_DepthGrids" width="1200">
+</p>
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/79324516/141857669-dd7616e6-43a0-424b-8013-c97b4735b2f6.png" alt="Step5_DepthGrids" width="1200">
 </p>
