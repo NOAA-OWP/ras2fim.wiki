@@ -133,4 +133,4 @@ The InFRM naming scheme is XXXXXXXX_YYY.tif where the XXXXXXXXX = feature-id and
 ## #7 - Calculate Terrain Statistics
 **Script names:** `calculate_all_terrain_stats`
 
-RAS Mapper will delineate on any terrain that is provided.  It makes no determination that the terrain of which the delineation is performed matches the cross section vertical point data.  It is possible (an likely) that the terrain that is harvested in step #3 from the USGS 3DEP data does not match or have the same accuracy as the terrain used to create the provided HEC-RAS models. 
+RAS Mapper will delineate on any terrain that is provided.  It makes no determination that the terrain of which the delineation is performed matches the cross section vertical point data.  It is possible that the terrain that is harvested in step #3 from the USGS 3DEP does not match or have the same accuracy as the terrain used to create the provided HEC-RAS models.  This script makes a calculation on each 'clipped' (step #5) HEC-RAS model and determines the vertical difference between the terrain and the model. 
