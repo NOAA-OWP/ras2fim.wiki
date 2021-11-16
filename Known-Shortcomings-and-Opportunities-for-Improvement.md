@@ -1,12 +1,10 @@
 # Known Shortcomings and Opportunities for Improvement <img src="https://github.com/NOAA-OWP/ras2fim/blob/main/doc/ras2fim_agency_20211018.png" align="right" alt="ras2fim agency" height="80"><br><br>
 
-<img src="https://github.com/NOAA-OWP/ras2fim/blob/main/doc/ras2fim_logo_20211018.png" align="right"
-     alt="ras2fim logo" width="160" height="160">
-
-## Known Shortcomings and Opportunities for Improvement
-***
 
 ### HEC-RAS Model Limitations of RAS2FIM
+
+<img src="https://github.com/NOAA-OWP/ras2fim/blob/main/doc/ras2fim_logo_20211018.png" align="right"
+     alt="ras2fim logo" width="160" height="160">
 
 * RAS2FIM currently assumed that all HEC-RAS model are composed of a single reach and a single river.  It multiple reaches and rivers are in the HEC-RAS geometry file, only the first reach and the first river is evaluated.
 
