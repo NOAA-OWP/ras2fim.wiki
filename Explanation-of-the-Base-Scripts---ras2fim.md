@@ -134,3 +134,11 @@ The InFRM naming scheme is XXXXXXXX_YYY.tif where the XXXXXXXXX = feature-id and
 **Script names:** `calculate_all_terrain_stats`
 
 RAS Mapper will delineate on any terrain that is provided.  It makes no determination that the terrain of which the delineation is performed matches the cross section vertical point data.  It is possible that the terrain that is harvested in step #3 from the USGS 3DEP does not match or have the same accuracy as the terrain used to create the provided HEC-RAS models.  This script makes a calculation on each 'clipped' (step #5) HEC-RAS model and determines the vertical difference between the terrain and the model. 
+
+After the completion of the RAS2FIM workflow, it is advised that a maximum threshold for the median, mean and the standard deviation of the vertical error be evaluated on each run.  If the error is too great, then it further advised that the flood inundation rasters be disregarded.  If this is the case, it would be a good idea to locate an better alternative terrain source that more closely matches the provided HEC-RAS geometry.
+
+This script creates a point at every station-elevation pair along every cross section in a HEC-RAS model.  At each point, the elevation in the model is compared to the elevation of the terrain digital elevation model (DEM).  The difference in these points is aggregate on a 'per model' basis and statistics are reported for each model.
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/79324516/141888672-1961a18c-1995-4688-93f2-2bcb915377a2.png" alt="Step5_DepthGrids" width="1000">
+</p>
