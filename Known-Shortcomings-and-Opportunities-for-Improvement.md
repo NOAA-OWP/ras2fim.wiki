@@ -35,7 +35,9 @@
 
 * While rare, it is possible to compute a non-monotonic synthetic rating curve.  This may cause the calculations of interpolation to stall.
 
-### Synthetic Rating Curves
+### Headwater Streams
+
+* For upstream reaches ([strahler stream order 1](https://en.wikipedia.org/wiki/Strahler_number), the assumption of a constant flow based on the entire contributing drainage area of the reach could lead to an over estimation of flood limits and depth on the upstream end.
 
 
 
