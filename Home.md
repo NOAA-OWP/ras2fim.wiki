@@ -52,7 +52,7 @@ The needed input are in a requestor-pays Amazon Web Service s3 bucket.  [AWS CLI
 ### Terrain
 If the user does not specify an input terrain, then bare-earth digital elevation models (DEMs) will be acquired via a request to the United States Geological Survey (USGS) 3DEP Web coverage service for the relevant HUC-12 watersheds within the desired HUC-8 watershed.
 
-The user can optionally supply a path to another terrain surface which will be used for the creation of the flood depth grids.  Note that this surface is not used to alter or modify the supplied HEC-RAS models.  It is only used for flood depth delineation. These surface data need to be in the same coordinate reference system (CRS) as the provided HEC-RAS models.  The user supplied terrain can be either a GeoTIFF or Virtual Raster (VRT).
+The user can optionally supply a path to another terrain surface which will be used for the creation of the flood depth grids.  Note that this surface is not used to alter or modify the supplied HEC-RAS models.  It is only used for flood depth delineation. Spatially, these surface data can be in any coordinate reference system (CRS) and the program will reprojection them into the CRS of the provided HEC-RAS models. However, elevation unit (or z unit) of these surfaces must be in meter--RAS2FIM assumes the given DEM/terrain elevation unit is in meter. The user supplied terrain can be either a GeoTIFF or Virtual Raster (VRT).
 ***
 ## Script Functions
 [Detail regarding the core function of the scripts in RAS2FIM can be found here.](https://github.com/NOAA-OWP/ras2fim/wiki/Explanation-of-the-Base-Scripts---ras2fim)
