@@ -37,12 +37,12 @@ All models must be:
 * Be contained within the same HUC-8 watershed (example: 12090301)
 
 ### National Datasets
-In addition to the HEC-RAS models, there are a few additional Input Data sets.  There are discussed in the [Input Data Dictionary](https://github.com/NOAA-OWP/ras2fim/wiki/Input-Data-Dictionary)
+In addition to the HEC-RAS models, there are a few additional input datasets to execute RAS2FIM.  Details on these datasets are discussed in the [Input Data Dictionary](https://github.com/NOAA-OWP/ras2fim/wiki/Input-Data-Dictionary). 
 
 **Location:**
-`s3://noaa-nws-owp-fim/ras2fim/national-datasets`
+`s3://noaa-nws-owp-fim/ras2fim/inputs/X-National_Datasets`
 
-The needed input are in a requestor-pays Amazon Web Service s3 bucket.  [AWS CLI tools](https://aws.amazon.com/cli/) will be necessary to obtain.
+The required input datasets are in a requestor-pays Amazon Web Service s3 bucket.  [AWS CLI tools](https://aws.amazon.com/cli/) will be necessary to obtain.
 
 **Files:**
 * `nwm_flows.gpkg`: NWM v2.1 flowlines, converted to geopackage.
