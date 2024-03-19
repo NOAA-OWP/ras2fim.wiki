@@ -37,7 +37,7 @@ All models must be:
 * Be contained within the same HUC-8 watershed (example: 12090301)
 
 ### National Datasets
-In addition to the HEC-RAS models, there are a few additional input datasets to execute RAS2FIM. The required input datasets are in a requestor-pays Amazon Web Service s3 bucket.  [AWS CLI tools](https://aws.amazon.com/cli/) will be necessary to obtain.
+In addition to the HEC-RAS models, there are a few additional input datasets to execute RAS2FIM, listed below. The required input datasets are in a requestor-pays Amazon Web Service s3 bucket.  [AWS CLI tools](https://aws.amazon.com/cli/) will be necessary to obtain.
 
 **Location:**
 `s3://noaa-nws-owp-fim/ras2fim/inputs/X-National_Datasets`
