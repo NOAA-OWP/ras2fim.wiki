@@ -6,7 +6,7 @@
 
 RAS2FIM is computed from a base orchestration python script named `ras2fim.py`.  This script kicks off eight (8) steps in a serial process to create the desired RAS2FIM depth grids and rating curves.  An explanation of these scripts is detailed below.  Please note that each of these scripts was written such that it could run in a stand-alone mode.  An overview of the use of each script is provided below.
 <p align="center">
-<img src="https://user-images.githubusercontent.com/79324516/141382106-c9ff42fb-6ce1-4ea5-8caa-809e73d5af42.png" alt="workflow" width="600">
+<img src="https://private-user-images.githubusercontent.com/23247850/314180684-4ceca0d3-86ca-497d-83d3-9640928e8426.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MTA4NzIxODksIm5iZiI6MTcxMDg3MTg4OSwicGF0aCI6Ii8yMzI0Nzg1MC8zMTQxODA2ODQtNGNlY2EwZDMtODZjYS00OTdkLTgzZDMtOTY0MDkyOGU4NDI2LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDAzMTklMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwMzE5VDE4MTEyOVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWNkZmNhMWFhODY1MDJhOWNlZWY1ZTAwYWZlMzEyOTAxNGY3ZTYzNmFjNDRmZWFhNGQ1ZmFlZTBiMGU1ZDc0MDgmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.Uxddq-s1TsTfhfdbtEQprilEbsf5t-HXsKY9wAFT51U" alt="workflow" width="700">
 </p>
 
 ***
