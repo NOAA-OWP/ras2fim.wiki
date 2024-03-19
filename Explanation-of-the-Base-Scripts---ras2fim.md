@@ -4,7 +4,7 @@
      alt="ras2fim logo" width="160" height="160">
 **Script name:** `ras2fim.py`
 
-RAS2FIM is computed from a base orchestration python script named `ras2fim.py`.  This script kicks off seven (7) steps in a serial process to create the desired RAS2FIM depth grids and rating curves.  An explanation of theses scripts is detailed below.  Please note that each of these scripts was written such that it could run in a stand-alone mode.  An overview of the use of each script is provided below.
+RAS2FIM is computed from a base orchestration python script named `ras2fim.py`.  This script kicks off eight (8) steps in a serial process to create the desired RAS2FIM depth grids and rating curves.  An explanation of these scripts is detailed below.  Please note that each of these scripts was written such that it could run in a stand-alone mode.  An overview of the use of each script is provided below.
 <p align="center">
 <img src="https://user-images.githubusercontent.com/79324516/141382106-c9ff42fb-6ce1-4ea5-8caa-809e73d5af42.png" alt="workflow" width="600">
 </p>
