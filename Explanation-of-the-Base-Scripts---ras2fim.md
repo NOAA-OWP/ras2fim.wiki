@@ -50,7 +50,7 @@ Note: **Considerations** `conflate_hecras_to_nwm.py` :
 ***
 ## #3 - Get Terrain Data for HUC-12 watersheds
 
-For flood inundation mapping, a raster digital elevation model (DEM) is required for the floodplain.  For RAS2FIM, terrain is compiled on a HUC-12 watershed basis.  There are two options.  For each a GeoTIFF named with the HUC-12 number as the file name is created.
+For flood inundation mapping, a raster digital elevation model (DEM) is required for the floodplain.  For RAS2FIM, terrain is compiled on a HUC-12 watershed basis. This script creates a GeoTIFF for each conflated HECRAS model and names it with the model_ID as the file name.
 
 ### #3a - Web Scrape Terrain Data (USGS 3DEP)
 **Script name:** `get_usgs_dem_from_shape`
