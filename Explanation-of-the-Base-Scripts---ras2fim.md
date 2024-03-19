@@ -21,7 +21,7 @@ The user provides a path to a directory containing HEC-RAS model files.  This ro
 
 Note: **Considerations** `create_shapes_from_hecras.py` :
 * All models must be on the same coordinate reference system (CRS)
-* If a HEC-RAS model has multiple reaches and rivers - only the first reach/river is extracted
+* If a HEC-RAS model has multiple reaches and rivers - only the first (main) reach/river is extracted
 ***
 ## #2 - Conflate HEC-RAS Rivers to National Water Model Streams
 **Script name:** `conflate_hecras_to_nwm.py`
