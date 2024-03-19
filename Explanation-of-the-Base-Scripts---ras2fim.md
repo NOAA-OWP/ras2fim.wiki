@@ -26,17 +26,18 @@ Note: **Considerations** `create_shapes_from_hecras.py` :
 ## #2 - Conflate HEC-RAS Rivers to National Water Model Streams
 **Script name:** `conflate_hecras_to_nwm.py`
 
-The [National Water Model](https://water.noaa.gov/about/nwm) defines rivers and streams within the contiguous United States (CONUS) through the assignment of a unique numeric code known as a `feature-id`.  Within CONUS there are currently approximately 2.7 million stream-reaches defined.  The National Water model configurations calculates stream flows for each of these reaches.
+The [National Water Model](https://water.noaa.gov/about/nwm) defines rivers and streams within the contiguous United States (CONUS) through the assignment of a unique numeric code known as a `feature-id`.  Within CONUS there are currently approximately 2.7 million stream-reaches defined.  The National Water Model configurations calculate stream flows for each of these reaches.
 
-This script determines what portion of the user provided HEC-RAS models best represents each of the National Water Model streams within the subject HUC-8 watershed.  This is determined by:
+This script determines what portion of the user-provided HEC-RAS models best represents each of the National Water Model streams within the subject HUC-8 watershed.  This is determined by:
 1. Clipping the National Water Model (NWM) streams to the subject HUC-8 watershed boundary
 2. Setting and attributing points on clipped NWM streams at a regular interval (default = 150 feet)
 3. Read the stream centerline shapefile for all the HEC-RAS models.
 4. Buffer the HEC-RAS stream centerline (default = 600 ft) and delete NWM stream points that are not within this buffer
-5. Snap the remaining points to the HEC-RAS lines and retain NWM feature-id attributes.
+5. Snap the remaining points to the HEC-RAS streamlines and retain NWM feature-id attributes.
 6. Rank and determine HEC-RAS model with the most snapped feature-id points
-7. Determine the starting and ending HEC-RAS cross section for the most popular HEC-RAS model for each feature-id
-8. Create a CSV lookup `XXXXXXXX_stream_qc.csv` where XXXXXXXX is the HUC-8.  Contains feature-id, HEC-RAS path, cross section station limits and peak flow rate from the HEC-RAS model
+7. Determine the starting and ending HEC-RAS cross-section for the most popular HEC-RAS model for each feature-id
+8. Create a CSV lookup `XXXXXXXX_stream_qc.csv` where XXXXXXXX is the HUC-8. The CSV file Contains feature-id, conflated HEC-RAS models path, cross-section station limits, and peak flow rate from the HEC-RAS model. 
+9. Creates a CSV lookup `conflated_ras_models.csv` containing conflated HEC-RAS models path, corresponding model_IDs and key_model_names from OWP_ras_models_catalog.  
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/79324516/141377502-0efeae97-256c-499c-b31f-aa862f78cb99.png" alt="Step2" width="700">
