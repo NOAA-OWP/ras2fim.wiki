@@ -67,7 +67,7 @@ For the terrain to be used automatically with HEC-RAS, each generated GeoTIFF wi
 
 ***
 ## #5 - Create Depth Grids
-**Script names:** `create_fim_rasters` and `worker_fim_rasters`
+**Script names:** `worker_fim_rasters` and `create_fim_rasters`
 
 This is where the bulk of the RAS2FIM workflow is performed.  The provided HEC-RAS models are 'cut' to a spatial limits between cross sections that approximate the conflated limits of the National Water Model reach.  From these cut models, a synthetic rating curve is computed by running multiple flow rates down the river and computing a [reach averaged depth](https://github.com/NOAA-OWP/ras2fim/wiki/Reach-Average-Depth-Primer) for each discharge.  The provided terrain is used in conjunction with RAS Mapper to simulate the model and generate flood depth grids at the prescribed even reach averaged depth increments.
 
