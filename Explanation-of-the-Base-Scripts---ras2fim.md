@@ -13,7 +13,7 @@ RAS2FIM is computed from a base orchestration python script named `ras2fim.py`. 
 ## #1 - Create Shapes From HEC-RAS 
 **Script name:** `create_shapes_from_hecras.py`
 
-The user provides a path to a directory containing HEC-RAS model files.  This routine walks the directory and finds all the HEC-RAS projects (prj).  It determines the geometry that is set in the active HEC-RAS plan of each project.  If a corresponding HEC-RAS Hierarchical Data Format (g01.hdf) of the geometry does not exist, the script will compute the active HEC-RAS plan so that one is generated.  After running all the models, stream centerlines and cross-section vector geometries, and attribute data are read from the HDF files.  These data are merged into two shapefiles, named `stream_LN_from_ras.shp` and `cross_section_LN_from_ras.shp`.
+The user provides a path to a directory containing HEC-RAS model files.  This routine walks the directory and finds all the HEC-RAS projects (.prj).  It determines the geometry that is set in the active HEC-RAS plan of each project.  If a corresponding HEC-RAS Hierarchical Data Format (g01.hdf) of the geometry does not exist, the script will compute the active HEC-RAS plan so that one is generated.  After running all the models, stream centerlines and cross-section vector geometries, and attribute data are read from the HDF files.  These data are merged into two shapefiles, named `stream_LN_from_ras.shp` and `cross_section_LN_from_ras.shp`.
 
 <p align="left">
 <img src="https://user-images.githubusercontent.com/79324516/141369906-4e078a41-027b-4997-b35c-22e28c24ed92.png" alt="Step1" width="700">
@@ -34,7 +34,7 @@ This script determines what portion of the user-provided HEC-RAS models best rep
 3. Read the stream centerline shapefile for all the HEC-RAS models.
 4. Buffer the HEC-RAS stream centerline (default = 600 ft) and delete NWM stream points that are not within this buffer
 5. Snap the remaining points to the HEC-RAS streamlines and retain NWM feature-id attributes.
-6. Rank and determine HEC-RAS model with the most snapped feature-id points
+6. Rank and determine the HEC-RAS model with the most snapped feature-id points
 7. Determine the starting and ending HEC-RAS cross-section for the most popular HEC-RAS model for each feature-id
 8. Create a CSV lookup `XXXXXXXX_stream_qc.csv` where XXXXXXXX is the HUC-8. The CSV file Contains feature-id, conflated HEC-RAS models path, cross-section station limits, and peak flow rate from the HEC-RAS model. 
 9. Creates a CSV lookup `conflated_ras_models.csv` containing conflated HEC-RAS models path, corresponding model_IDs and key_model_names from OWP_ras_models_catalog.  
@@ -45,13 +45,13 @@ This script determines what portion of the user-provided HEC-RAS models best rep
 
 Note: **Considerations** `conflate_hecras_to_nwm.py` :
 * Conflation may return the wrong HEC-RAS model.  Check the `XXXXXXXX_interim_list_of_streams.csv` for matches with low counts of snapped points
-* Two HEC-RAS models may 'split' a feature-id.  The most popular wins, however a portion of each HEC-RAS model maybe more correct.  RAS2FIM simply picks the most popular and ignores the other.
+* Two HEC-RAS models may 'split' a feature-id.  The most popular wins, however a portion of each HEC-RAS model may be more correct.  RAS2FIM simply picks the most popular and ignores the other.
 * Confluences are the most likely area for a false snap.
 ***
-## #3 - Clip Terrain Data for conflated HECRAS Models
+## #3 - Clip Terrain Data for conflated HEC-RAS Models
 **Script name:** `clip_dem_from_shape.py`
 
-This script creates a GeoTIFF for each conflated HECRAS model and names it with the model_ID as the file name. For flood inundation mapping, a raster digital elevation model (DEM) is required for the floodplain. For RAS2FIM, the terrain is compiled on a HUC-12 watershed basis. 
+This script creates a GeoTIFF for each conflated HEC-RAS model. For flood inundation mapping, a raster digital elevation model (DEM) is required for the floodplain. For RAS2FIM, the terrain is compiled on a HUC-12 watershed basis. The script reads the cross-section shapefile for each conflated HEC-RAS model, and identifies all HUC-12s that intersect with the cross-sections. It then merges the intersected HUC-12s and assigns a name based on the model ID.
 
 The user should supply a path to a terrain surface which will be used for the creation of the flood depth grids. Note that this surface is not used to alter or modify the supplied HEC-RAS models. It is only used for flood depth delineation. These surface data need to be in the same coordinate reference system (CRS) as the provided HEC-RAS models. The user-supplied terrain can be either a GeoTIFF or a Virtual Raster (VRT). Vertical data is converted to feet if the user specifies that HEC-RAS models are in English (SI) units.
 
@@ -71,7 +71,7 @@ For the terrain to be used automatically with HEC-RAS, each HUC-12 GeoTIFF will 
 
 This is where the bulk of the RAS2FIM workflow is performed.  The provided HEC-RAS models are 'cut' to a spatial limits between cross sections that approximate the conflated limits of the National Water Model reach.  From these cut models, a synthetic rating curve is computed by running multiple flow rates down the river and computing a [reach averaged depth](https://github.com/NOAA-OWP/ras2fim/wiki/Reach-Average-Depth-Primer) for each discharge.  The provided terrain is used in conjunction with RAS Mapper to simulate the model and generate flood depth grids at the prescribed even reach averaged depth increments.
 
-In the conflation output `XXXXXXXX_interim_list_of_streams.csv` in step #2, each feature-id from the National Water Model that conflates to a HEC-RAS model will note the (1) path to the corresponding HEC-RAS model [ras_path], (2) the cross section limits upstream [us_xs] and downstream [ds_xs] and (3) the peak flow rate for all cross sections and the profiles within these cross sections [peak_flow].
+In the conflation output `XXXXXXXX_interim_list_of_streams.csv` in step #2, each feature-id from the National Water Model that conflates to a HEC-RAS model will note the (1) path to the corresponding HEC-RAS model [ras_path], (2) the cross-section limits upstream [us_xs] and downstream [ds_xs] and (3) the peak flow rate for all cross sections and the profiles within these cross sections [peak_flow].
 
 For example, feature-id **#6974668** conflates to the **Hunter_Cr** model between cross sections **22805** and **20261** with a peak discharge of **135.29 cms.**
 
