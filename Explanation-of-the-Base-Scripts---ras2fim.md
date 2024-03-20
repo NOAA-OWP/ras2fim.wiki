@@ -71,9 +71,6 @@ For the terrain to be used automatically with HEC-RAS, each generated GeoTIFF wi
 
 This is where the bulk of the RAS2FIM workflow is performed. The conflated 1D HEC-RAS models are executed using their original boundary conditions (BCs) of Water Surface Elevation (WSE) or Normal Depth (ND).
 
-Note: **Considerations** `worker_fim_rasters.py` :
-* This script currently only processes HEC-RAS models that utilize Water Surface Elevation (WSE) or Normal Depth (ND) as boundary conditions (BCs). Support for two less common boundary conditions, "Critical Depth" and "Rating Curve," will be included in future versions of RAS2FIM. 
-
 A **first pass** steady flow file is created for the new HEC-RAS geometry model.  The `create_fim_rasters` script is hard coded to multiply the provided peak discharge by 1.2 and split that resulting value into value into 75 flow values.  For example, a flow of 135.29 cms is broken into flow values at an interval of 2.16 cms.  A reach averaged depth is simulated for 75 flow values **[2.16 cms, 4.32 cms, 6.48 cms .... 157.68 cms, 159.84 cms, 162.0 cms]**
 
 For each of these flow values, a reach average depth is calculated and a 'first-pass synthetic rating curve' is determined.  From the first-pass rating curve, flows are interpolated at points where it is assumed that the HEC-RAS model will compute flood depths at the desired depth intervals.  For RAS2FIM flood depth grids are evaluated at **every 0.2 meters (metric) or 0.5 feet (SI).**
@@ -92,6 +89,9 @@ From these interpolated values, a revised flow file is created and HEC-RAS is re
 <img src="https://user-images.githubusercontent.com/79324516/141857669-dd7616e6-43a0-424b-8013-c97b4735b2f6.png" alt="Step5_DepthGrids" width="1200">
 </p>
 
+
+Note: **Considerations** `worker_fim_rasters.py` :
+* This script currently only processes HEC-RAS models that utilize Water Surface Elevation (WSE) or Normal Depth (ND) as boundary conditions (BCs). Support for two less common boundary conditions, "Critical Depth" and "Rating Curve," will be included in future versions of RAS2FIM. 
 
 ***
 ## #6 - Create Rating Curves
