@@ -69,9 +69,10 @@ For the terrain to be used automatically with HEC-RAS, each generated GeoTIFF wi
 ## #5 - Create Depth Grids
 **Script names:** `worker_fim_rasters` and `create_fim_rasters`
 
-This is where the bulk of the RAS2FIM workflow is performed. The provided HEC-RAS models are executed
+This is where the bulk of the RAS2FIM workflow is performed. The conflated 1D HEC-RAS models are executed using their original boundary conditions.
 
-
+Note: **Considerations** `worker_fim_rasters.py` :
+* This script currently only processes HEC-RAS models that utilize Water Surface Elevation (WSE) or Normal Depth (ND) as boundary conditions (BCs). Support for two less common boundary conditions, "Critical Depth" and "Rating Curve," will be included in future versions of RAS2FIM. 
 
 
 
