@@ -39,7 +39,7 @@ This script determines what portion of the user-provided HEC-RAS models best rep
 8. Create a CSV lookup `XXXXXXXX_stream_qc.csv` where XXXXXXXX is the HUC-8. The CSV file Contains feature-id, conflated HEC-RAS models path, cross-section station limits, and peak flow rate from the HEC-RAS model. 
 9. Creates a CSV lookup `conflated_ras_models.csv` containing conflated HEC-RAS models path, corresponding model_IDs and key_model_names from OWP_ras_models_catalog.  
 
-<p align="center">
+<p align="left">
 <img src="https://user-images.githubusercontent.com/79324516/141377502-0efeae97-256c-499c-b31f-aa862f78cb99.png" alt="Step2" width="700">
 </p>
 
@@ -75,8 +75,8 @@ A **first pass** steady flow file is created for each HEC-RAS model.  The script
 
 From the first-pass depth values, a cross-section that has the highest depth is selected and the highest depth is divided into 0.5-foot intervals. For instance, a highest depth of 50 feet is broken into [0.5, 1, 1.5, … 49, 49.5, 50 feet] depth values. From the first-pass rating curve for the highest-depth cross-section, flows are interpolated at points where it is assumed that the HEC-RAS model will compute flood depths at the desired depth intervals (here at 0.5-foot). The interpolated flows are called **second-pass** flow. Finally, the HEC-RAS model is executed using these flows and RAS2FIM second-pass depth grids are generated at approximately every 0.5 feet.
 
-<p align="center">
-<img src="https://github.com/NOAA-OWP/ras2fim/assets/23247850/c26c7b1d-df7e-47ff-97df-afedb368a8d3" alt="Step5_Flows" width="1000">
+<p align="left">
+<img src="https://github.com/NOAA-OWP/ras2fim/assets/23247850/c26c7b1d-df7e-47ff-97df-afedb368a8d3" alt="Step5_Flows" width="800">
 </p>
 
 From these interpolated values, a revised flow file is created and HEC-RAS is recomputed.  For this second pass, a RAS Mapper files is written that requests that a flood inundation grid be generated for each depth interval.  Note that for all HEC-RAS simulations, flow rates are constant down the reach.  All flow is assumed to be sub-critical and downstream energy is set at 'normal depth' with a slope of 0.5%.
