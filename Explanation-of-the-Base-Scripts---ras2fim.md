@@ -16,7 +16,7 @@ RAS2FIM is computed from a base orchestration python script named `ras2fim.py`. 
 The user provides a path to a directory containing HEC-RAS model files.  This routine walks the directory and finds all the HEC-RAS projects (.prj).  It determines the geometry that is set in the active HEC-RAS plan of each project.  If a corresponding HEC-RAS Hierarchical Data Format (g01.hdf) of the geometry does not exist, the script will compute the active HEC-RAS plan so that one is generated.  After running all the models, stream centerlines and cross-section vector geometries, and attribute data are read from the HDF files.  These data are merged into two shapefiles, named `stream_LN_from_ras.shp` and `cross_section_LN_from_ras.shp`.
 
 <p align="left">
-<img src="https://github.com/NOAA-OWP/ras2fim/assets/23247850/0d797016-ce24-48e9-919b-eb9b8b19e9d7" alt="Step1" width="700">
+<img src="https://github.com/NOAA-OWP/ras2fim/assets/23247850/472b9d0c-daa6-4fc0-b749-21e4a6e7d4b0" alt="Step1" width="700">
 </p>
 
 Note: **Considerations** `create_shapes_from_hecras.py` :
