@@ -40,7 +40,7 @@ This script determines what portion of the user-provided HEC-RAS models best rep
 9. Creates a CSV lookup `conflated_ras_models.csv` containing conflated HEC-RAS models path, corresponding model_IDs and key_model_names from OWP_ras_models_catalog.  
 
 <p align="left">
-<img src="https://github.com/NOAA-OWP/ras2fim/assets/23247850/863fe1f9-ade3-472e-88a5-8a1fe84681a5" alt="Step2" width="850">
+<img src="https://github.com/NOAA-OWP/ras2fim/assets/23247850/e5f9f871-635d-442e-8a63-5d8cc8f5da51" alt="Step2" width="850">
 </p>
 
 Note: **Considerations** `conflate_hecras_to_nwm.py` :
