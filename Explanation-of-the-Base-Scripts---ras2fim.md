@@ -86,7 +86,7 @@ From these interpolated values, a revised flow file is created and HEC-RAS is re
 </p>
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/79324516/141857669-dd7616e6-43a0-424b-8013-c97b4735b2f6.png" alt="Step5_DepthGrids" width="1200">
+<img src="https://github.com/NOAA-OWP/ras2fim/assets/23247850/b1c94163-c494-4cb2-98fb-72a2504cbb85" alt="Step5_DepthGrids" width="1200">
 </p>
 
 
