@@ -82,13 +82,12 @@ From the first-pass depth values, a cross-section that has the highest depth is 
 From these interpolated values, a revised flow file and a RAS Mapper file are created and finally, HEC-RAS is recomputed. RAS Mapper file requests a flood inundation grid be generated for each depth interval at approximately every 0.5 feet. Note that for all HEC-RAS simulations, all flow is assumed to be sub-critical.
 
 <p align="center">
-<img src="https://github.com/NOAA-OWP/ras2fim/assets/23247850/6e416a92-b055-4729-acf3-9a48d391f5f7" alt="Step5_DepthGrids" width="1200">
-</p>
-
-<p align="center">
 <img src="https://github.com/NOAA-OWP/ras2fim/assets/23247850/b1c94163-c494-4cb2-98fb-72a2504cbb85" alt="Step5_DepthGrids" width="1200">
 </p>
 
+<p align="center">
+<img src="https://github.com/NOAA-OWP/ras2fim/assets/23247850/6e416a92-b055-4729-acf3-9a48d391f5f7" alt="Step5_DepthGrids" width="1200">
+</p>
 
 Note: **Considerations** `worker_fim_rasters.py` :
 * This script currently only processes HEC-RAS models that utilize Water Surface Elevation (WSE) or Normal Depth (ND) as boundary conditions (BCs). Support for two less common boundary conditions, "Critical Depth" and "Rating Curve," will be included in future versions of RAS2FIM. 
