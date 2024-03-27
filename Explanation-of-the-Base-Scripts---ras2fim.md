@@ -96,9 +96,9 @@ Note: **Considerations** `worker_fim_rasters.py` :
 ## #6 - Create Rating Curves
 **Script names:** `create_rating_curves`
 
-This step creates synthetic rating curves for each NWM feature-ids (reaches) using one of the outputs of step 5, `all_x_sections_info_2nd_XXXXX_YYY.csv` which XXXXX is model-id and YYY is the model name. 
+This step creates synthetic rating curves for each NWM feature-ids (reaches) using one of the outputs of step 5, `all_x_sections_info_2nd_XXXXX_YYY.csv` which XXXXX is model-id and YYY is the model name. This file is created for each conflated RAS model and has flow, depth(stage), water surface elevation, and feature-id for each cross-section across the model. 
 
-This is where the bulk of the RAS2FIM workflow is performed.  The provided HEC-RAS models are 'cut' to a spatial limits between cross sections that approximate the conflated limits of the National Water Model reach.  From these cut models, a synthetic rating curve is computed by running multiple flow rates down the river and computing a [reach averaged depth](https://github.com/NOAA-OWP/ras2fim/wiki/Reach-Average-Depth-Primer) for each discharge.  The provided terrain is used in conjunction with RAS Mapper to simulate the model and generate flood depth grids at the prescribed even reach averaged depth increments.
+computing a [reach averaged depth](https://github.com/NOAA-OWP/ras2fim/wiki/Reach-Average-Depth-Primer) for each discharge.  
 
 In the conflation output `XXXXXXXX_interim_list_of_streams.csv` in step #2, each feature-id from the National Water Model that conflates to a HEC-RAS model will note the (1) path to the corresponding HEC-RAS model [ras_path], (2) the cross section limits upstream [us_xs] and downstream [ds_xs] and (3) the peak flow rate for all cross sections and the profiles within these cross sections [peak_flow].
 
