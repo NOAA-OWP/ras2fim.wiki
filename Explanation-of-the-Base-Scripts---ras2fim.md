@@ -109,7 +109,7 @@ In the conflation output `XXXXXXXX_interim_list_of_streams.csv` in step #2, each
 For example, feature-id **#6974668** conflates to the **Hunter_Cr** model between cross sections **22805** and **20261** with a peak discharge of **135.29 cms.**
 
 <p align="center">
-<img src="https://github.com/NOAA-OWP/ras2fim/assets/23247850/cb479fde-2a94-4bf3-afa6-1e88041a9455" alt="Step5" width="1200">
+<img src="https://github.com/NOAA-OWP/ras2fim/assets/23247850/cb479fde-2a94-4bf3-afa6-1e88041a9455" alt="Step5" width="1000">
 </p>
 
 A new HEC-RAS model is created for the feature-id that is 'clipped' to the limits determined in the conflation process.  If available, two (2) additional cross sections area added upstream and downstream of the limits.  This is to minimize flood inundation mapping gaps when compositing adjacent reaches' depth grids.
