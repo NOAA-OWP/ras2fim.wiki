@@ -115,7 +115,7 @@ For example, feature-id **#6974668** conflates to the **Hunter_Cr** model betwee
 A new HEC-RAS model is created for the feature-id that is 'clipped' to the limits determined in the conflation process.  If available, two (2) additional cross sections area added upstream and downstream of the limits.  This is to minimize flood inundation mapping gaps when compositing adjacent reaches' depth grids.
 
 <p align="center">
-<img src="https://github.com/NOAA-OWP/ras2fim/assets/23247850/86cb430a-5fd7-4eb4-bbf1-8e04ae9362bf" alt="Step5_Clip_RAS" width="800">
+<img src="https://github.com/NOAA-OWP/ras2fim/assets/23247850/86cb430a-5fd7-4eb4-bbf1-8e04ae9362bf" alt="Step5_Clip_RAS" width="600">
 </p>
 
 ***
