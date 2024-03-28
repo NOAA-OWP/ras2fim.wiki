@@ -98,7 +98,7 @@ Note: **Considerations** `worker_fim_rasters.py` :
 
 This step creates synthetic rating curves for each NWM feature-ids (reaches) using one of the outputs of step 5, `all_x_sections_info_2nd_XXXXX_YYY.csv` which XXXXX is model-id and YYY is the model name. This file is created for each conflated RAS model and has flow, depth(stage), water surface elevation, and feature-id for each cross-section across the model. 
 
-computing a [reach averaged depth](https://github.com/NOAA-OWP/ras2fim/wiki/Reach-Average-Depth-Primer) for each discharge.  
+computing a [reach averaged depth](https://github.com/NOAA-OWP/ras2fim/assets/23247850/cb479fde-2a94-4bf3-afa6-1e88041a9455) for each discharge.  
 
 In the conflation output `XXXXXXXX_interim_list_of_streams.csv` in step #2, each feature-id from the National Water Model that conflates to a HEC-RAS model will note the (1) path to the corresponding HEC-RAS model [ras_path], (2) the cross section limits upstream [us_xs] and downstream [ds_xs] and (3) the peak flow rate for all cross sections and the profiles within these cross sections [peak_flow].
 
