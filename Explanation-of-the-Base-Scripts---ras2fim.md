@@ -73,13 +73,13 @@ This is where the bulk of the RAS2FIM workflow is performed. The conflated 1D HE
 
 A **first pass** steady flow file is created for each HEC-RAS model.  The script is hard coded to multiply the provided peak discharge at each **flow change location** by 1.2 and split that resulting value into 76 flow values.  For example, a flow of 5100 cfs at the inlet of Buckners Creek, TX, is broken into flow values at an interval of 68 cfs.  Then, a depth is simulated for each cross-section across the HEC-RAS model streamline for 75 flow values, starting with 1 cfs [1 cfs, 69 cfs, 137 cfs … 4964 cfs, 5032 cfs, 5100 cfs]** and a 'first-pass rating curve' is determined for each cross-section.
 
-From the first-pass depth values, a cross-section that has the highest depth is selected and the highest depth is divided into 0.5-foot intervals. For instance, a highest depth of 65 feet in Buckners Creek is broken into [0.5, 1, 1.5, … 64, 64.5, 65 feet] depth values. From the first-pass rating curve for the highest-depth cross-section, flows are interpolated at points where it is assumed that the HEC-RAS model will compute flood depths at the desired depth intervals (here at 0.5-foot). The interpolated flows are called **second-pass** flow. 
+From the first-pass depth values, a cross-section that has the highest depth is selected and the highest depth is divided into 0.5-foot intervals. For instance, a highest depth of 65 feet in Buckners Creek is broken into [0.5, 1, 1.5, … 64, 64.5, 65 feet] depth values. From the first-pass rating curve for the highest-depth cross-section, flows are interpolated at points where it is assumed that the HEC-RAS model will compute flood depths at the desired depth intervals (here at 0.5 foot). The interpolated flows are called **second-pass** flow. 
 
 <p align="left">
 <img src="https://github.com/NOAA-OWP/ras2fim/assets/23247850/c26c7b1d-df7e-47ff-97df-afedb368a8d3" alt="Step5_Flows" width="1000">
 </p>
 
-From these interpolated values, a revised flow file and a RAS Mapper file are created and finally, HEC-RAS is recomputed. RAS Mapper file requests a flood inundation grid be generated for each depth interval at approximately every 0.5 feet. Note that for all HEC-RAS simulations, all flow is assumed to be sub-critical.
+From these interpolated flow values, a revised flow file and a RAS Mapper file are created and finally, HEC-RAS is recomputed for all second-pass flow values. RAS Mapper file requests a flood inundation grid be generated for each depth interval at approximately every 0.5 feet. Note that for all HEC-RAS simulations, all flow is assumed to be sub-critical.
 
 <p align="center">
 <img src="https://github.com/NOAA-OWP/ras2fim/assets/23247850/b1c94163-c494-4cb2-98fb-72a2504cbb85" alt="Step5_DepthGrids" width="1200">
@@ -96,9 +96,9 @@ Note: **Considerations** `worker_fim_rasters.py` :
 ## #6 - Create Rating Curves
 **Script names:** `create_rating_curves`
 
-This step creates synthetic rating curves for each NWM feature-ids (reaches) using one of the outputs of step 5, `all_x_sections_info_2nd_XXXXX_YYY.csv` which XXXXX is model-id and YYY is the model name. This file is created for each conflated RAS model and has flow, depth(stage), and water surface elevation, for each cross-section across the model. In the conflation output `XXXXXXXX_stream_qc_fid_xs.csv` in step #2, on the other hand, each nwm feature-id from the National Water Model that conflates to a HEC-RAS model will note the (1) path to the corresponding HEC-RAS model [ras_path], (2) the cross-section limits upstream [us-xs] and downstream [ds-xs] and (3) the peak flow rate for all cross sections and the profiles within these cross sections [peak_flow].
+This step creates synthetic rating curves for each NWM feature-ids (reaches) using one of the outputs of step 5, `all_x_sections_info_2nd_XXXXX_YYY.csv` which XXXXX is the model-id and YYY is the model name. This file is created for each conflated RAS model and has flow, depth(stage), and water surface elevation, for each cross-section across of the model. In the conflation output `XXXXXXXX_stream_qc_fid_xs.csv` in step #2, on the other hand, each nwm feature-id from the National Water Model that conflates to an HEC-RAS model is associated with the (1) path to the corresponding HEC-RAS model [ras_path], (2) the cross-section limits including upstream [us-xs] and downstream [ds-xs] XSs and (3) the peak flow rate for the profiles within these cross sections [peak_flow]. Using these two outputs of the conflation step (step 2) and fim raster step (step 5), reach-averaged values for second-pass flows and depths are calculated for each NWM feature-id (reach). 
 
-computing a [reach averaged depth](https://github.com/NOAA-OWP/ras2fim/assets/23247850/cb479fde-2a94-4bf3-afa6-1e88041a9455) for each discharge.  
+ 
 
 The a spatial limits between cross sections that approximate the conflated limits of the National Water Model reach.  From these cut models, a synthetic rating curve is computed by running multiple flow rates down the river and computing a [reach averaged depth](https://github.com/NOAA-OWP/ras2fim/wiki/Reach-Average-Depth-Primer) for each discharge.  The provided terrain is used in conjunction with RAS Mapper to simulate the model and generate flood depth grids at the prescribed even reach averaged depth increments.
 
