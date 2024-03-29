@@ -107,7 +107,7 @@ For example, feature-id **#5791020** conflates to the **Buckners Creek** model b
 Step 5 output of the Buckners Creek HEC-RAS model between cross sections 82646 and 65980 is reach-averaged for the 5791020 feature-id and the rating curve is created.
 
 <p align="center">
-<img src="https://github.com/NOAA-OWP/ras2fim/assets/23247850/89ee513b-b0b9-47fe-b001-807d4283e7f0" alt="Step5_Clip_RAS" width="600">
+<img src="https://github.com/NOAA-OWP/ras2fim/assets/23247850/89ee513b-b0b9-47fe-b001-807d4283e7f0" alt="Step5_Clip_RAS" width="1200">
 </p>
 
 ***
