@@ -98,10 +98,6 @@ Note: **Considerations** `worker_fim_rasters.py` :
 
 This step creates synthetic rating curves for each NWM feature-ids (reaches) using one of the outputs of step 5, `all_x_sections_info_2nd_XXXXX_YYY.csv` which XXXXX is the model-id and YYY is the model name. This file is created for each conflated RAS model and has flow, depth(stage), and water surface elevation, for each cross-section across the model. In the conflation output `XXXXXXXX_stream_qc_fid_xs.csv` in step #2, on the other hand, each National Water Model (NWM) feature-id that conflates to an HEC-RAS model is associated with the (1) path to the corresponding HEC-RAS model [ras_path], (2) the cross-section limits including upstream [us-xs] and downstream [ds-xs] XSs and (3) the peak flow rate for the profiles within these cross sections [peak_flow]. us-xs and ds-xs cross sections are the spatial limits that approximate the conflated limits of the NWM feature-id (reach). Using these two outputs of the conflation step (step 2) and the fim raster step (step 5), [reach averaged values](https://github.com/NOAA-OWP/ras2fim/wiki/Reach-Average-Depth-Primer) for second-pass flows and depths are calculated for each NWM feature-id (reach). 
 
- 
-
-The a spatial limits between cross sections that approximate the conflated limits of the National Water Model reach.  From these cut models, a synthetic rating curve is computed by running multiple flow rates down the river and computing a [reach averaged depth](https://github.com/NOAA-OWP/ras2fim/wiki/Reach-Average-Depth-Primer) for each discharge.  The provided terrain is used in conjunction with RAS Mapper to simulate the model and generate flood depth grids at the prescribed even reach averaged depth increments.
-
 For example, feature-id **#6974668** conflates to the **Hunter_Cr** model between cross sections **22805** and **20261** with a peak discharge of **135.29 cms.**
 
 <p align="center">
