@@ -96,15 +96,15 @@ Note: **Considerations** `worker_fim_rasters.py` :
 ## #6 - Create Rating Curves
 **Script names:** `create_rating_curves`
 
-This step creates synthetic rating curves for each NWM feature-ids (reaches) using one of the outputs of step 5, `all_x_sections_info_2nd_XXXXX_YYY.csv` which XXXXX is the model-id and YYY is the model name. This file is created for each conflated RAS model and has flow, depth(stage), and water surface elevation, for each cross-section across the model. In the conflation output `XXXXXXXX_stream_qc_fid_xs.csv` in step #2, on the other hand, each National Water Model (NWM) feature-id that conflates to an HEC-RAS model is associated with the (1) path to the corresponding HEC-RAS model [ras_path], (2) the cross-section limits including upstream [us-xs] and downstream [ds-xs] XSs and (3) the peak flow rate for the profiles within these cross sections [peak_flow]. us-xs and ds-xs cross sections are the spatial limits that approximate the conflated limits of the NWM feature-id (reach). Using these two outputs of the conflation step (step 2) and the fim raster step (step 5), [reach averaged values](https://github.com/NOAA-OWP/ras2fim/wiki/Reach-Average-Depth-Primer) for second-pass flows and depths are calculated for each NWM feature-id (reach). 
+This step creates synthetic rating curves for each NWM feature-ids (reaches) using one of the outputs of step 5, `all_x_sections_info_2nd_XXXXX_YYY.csv` which XXXXX is the model-id and YYY is the model name. This file is created for each conflated RAS model and has flow, depth(stage), and water surface elevation, for each cross-section across the model. In the conflation output `XXXXXXXX_stream_qc_fid_xs.csv` in step #2, on the other hand, each National Water Model (NWM) feature-id that conflates to an HEC-RAS model is associated with the (1) path to the corresponding HEC-RAS model [ras_path], (2) the cross-section limits including upstream [us-xs] and downstream [ds-xs] XSs and (3) the peak flow rate for the profiles within these cross sections [peak_flow]. us-xs and ds-xs cross sections are the spatial limits that approximate the conflated limits of the NWM feature-id (reach). Using these two outputs of the conflation step (step 2) and the fim raster step (step 5), [reach averaged values](https://github.com/NOAA-OWP/ras2fim/wiki/Reach-Average-Depth-Primer) for second-pass flows and depths are calculated for each NWM feature-id (reach). Then, rating curves are created for each NWM feature-id (reach)
 
-For example, feature-id **#6974668** conflates to the **Hunter_Cr** model between cross sections **22805** and **20261** with a peak discharge of **135.29 cms.**
+For example, feature-id **#5791020** conflates to the **Buckners Creek** model between cross sections **82646** and **65980** with a peak discharge of **173,000 cfs.**
 
 <p align="center">
 <img src="https://github.com/NOAA-OWP/ras2fim/assets/23247850/cb479fde-2a94-4bf3-afa6-1e88041a9455" alt="Step5" width="1000">
 </p>
 
-A new HEC-RAS model is created for the feature-id that is 'clipped' to the limits determined in the conflation process.  If available, two (2) additional cross sections area added upstream and downstream of the limits.  This is to minimize flood inundation mapping gaps when compositing adjacent reaches' depth grids.
+Step 5 output of the Buckners Creek HEC-RAS model between cross sections 82646 and 65980 is reach-averaged for the 5791020 feature-id and the rating curve is created.
 
 <p align="center">
 <img src="https://github.com/NOAA-OWP/ras2fim/assets/23247850/86cb430a-5fd7-4eb4-bbf1-8e04ae9362bf" alt="Step5_Clip_RAS" width="600">
