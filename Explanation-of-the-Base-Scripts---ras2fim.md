@@ -56,7 +56,7 @@ This script creates a GeoTIFF for each conflated HEC-RAS model. For flood inunda
 The user should supply a path to a terrain surface which will be used for the creation of the flood depth grids. Note that this surface is not used to alter or modify the supplied HEC-RAS models. It is only used for flood depth delineation. These surface data need to be in the same coordinate reference system (CRS) as the provided HEC-RAS models. The user-supplied terrain can be either a GeoTIFF or a Virtual Raster (VRT). Vertical data is converted to feet if the user specifies that HEC-RAS models are in English (SI) units.
 
 <p align="center">
-<img src="placeholder" alt="Step3" width="600">
+<img src="(https://github.com/NOAA-OWP/ras2fim/assets/23247850/32041b6b-5b10-4fc5-85ca-64241b5c250a)" alt="Step3" width="600">
 </p>
 
 ***
