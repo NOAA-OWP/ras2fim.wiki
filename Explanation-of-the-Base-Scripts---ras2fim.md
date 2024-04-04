@@ -127,3 +127,7 @@ This script creates a point at every station-elevation pair along every cross-se
 ***
 ## #8 - Create Geo Rating Curves
 **Script names:** `create_geocurves` (optional)
+
+<p align="center">
+<img src="https://github.com/NOAA-OWP/ras2fim/assets/23247850/671981cf-7f55-423a-ba5e-e0da445c1b28" alt="Step5_DepthGrids" width="1200">
+</p>
